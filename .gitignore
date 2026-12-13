@@ -1,0 +1,20 @@
+# PHP
+*.log
+.env
+.env.*
+!.env.example
+
+# Composer (not used at runtime here, but ignore if ever introduced)
+/vendor/
+composer.phar
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local config overrides
+config.local.php

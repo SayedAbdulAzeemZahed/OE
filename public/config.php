@@ -1,8 +1,8 @@
 <?php
-$dbUser = "root";
-$dbPass = "";
-$dbHost = "localhost";
-$dbDatabase = "test1";
+$dbUser = "<DB_USER>";
+$dbPass = "<DB_PASSWORD>";
+$dbHost = "<DB_HOST>";
+$dbDatabase = "<DB_DATABASE>";
 
 $dbConn = mysqli_connect($dbHost,$dbUser,$dbPass,$dbDatabase);
 mysqli_query($dbConn,"SET character _set_results=utf8");

@@ -1,69 +1,99 @@
-<p align="center"><img src="https://laravel.com/assets/img/components/logo-laravel.svg"></p>
+# OE — Online Exam
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+A PHP online exam / question-bank management system with an RTL Persian admin dashboard theme.
 
-## About Laravel
+## Description
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel attempts to take the pain out of development by easing common tasks used in the majority of web projects, such as:
+OE is an exam and question-bank management system. Administrators manage
+subjects, categories, departments/divisions, and a bank of multiple-choice
+questions, then assemble exams for users to take; users log in, take an
+exam, and see their results. The admin UI uses an RTL (right-to-left)
+Persian/Dari ("Farsi") Bootstrap admin-theme asset bundle.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, yet powerful, providing tools needed for large, robust applications.
+- Plain PHP (procedural) with the `mysqli` extension for MySQL access
+- MySQL/MariaDB
+- Bootstrap-based RTL admin dashboard theme (`build/`, `vendors/`), with
+  jQuery, DataTables, Chart.js and related front-end libraries bundled
+  under `vendors/`
+- Server-rendered pages (`public/*.php`) with shared `header.php` /
+  `footer.php` includes
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of any modern web application framework, making it a breeze to get started learning the framework.
+- **Question bank** — add/manage multiple-choice questions, organized by
+  subject and category (`addQuestion.php`, `subjectsManagment.php`,
+  `categoriesManagment.php`).
+- **Exams** — create and manage exams, start/take a quiz, and track
+  question counts (`examsManagment.php`, `startQuiz.php`,
+  `countquestion.php`).
+- **Results** — record and review user results and answers
+  (`results.php`, `resultsList.php`, `resultUser.php`, `saveChoice.php`).
+- **Organizational structure** — manage departments and divisions used to
+  group users and questions (`departmentsManagment.php`,
+  `deputiesManagment.php`).
+- **User management & auth** — registration, login/logout, session
+  handling, and admin rules (`register.php`, `login.php`, `logout.php`,
+  `auth.php`, `adminRule.php`, `expireSession.php`).
 
-If you're not in the mood to read, [Laracasts](https://laracasts.com) contains over 1100 video tutorials on a range of topics including Laravel, modern PHP, unit testing, JavaScript, and more. Boost the skill level of yourself and your entire team by digging into our comprehensive video library.
+## Architecture
 
-## Laravel Sponsors
+- `public/` — all PHP entry points/pages, plus `config.php` (database
+  connection) and `test1.sql` (database schema + seed data).
+- `build/` and `vendors/` — compiled and third-party front-end assets for
+  the Bootstrap-based RTL admin theme.
+- `src/` — source Sass/JS used to build the theme assets in `build/`.
 
-We would like to extend our thanks to the following sponsors for helping fund on-going Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell):
+## Getting Started
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[British Software Development](https://www.britishsoftware.co)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- [UserInsights](https://userinsights.com)
-- [Fragrantica](https://www.fragrantica.com)
-- [SOFTonSOFA](https://softonsofa.com/)
-- [User10](https://user10.com)
-- [Soumettre.fr](https://soumettre.fr/)
-- [CodeBrisk](https://codebrisk.com)
-- [1Forge](https://1forge.com)
-- [TECPRESSO](https://tecpresso.co.jp/)
-- [Runtime Converter](http://runtimeconverter.com/)
-- [WebL'Agence](https://weblagence.com/)
-- [Invoice Ninja](https://www.invoiceninja.com)
-- [iMi digital](https://www.imi-digital.de/)
-- [Earthlink](https://www.earthlink.ro/)
-- [Steadfast Collective](https://steadfastcollective.com/)
-- [We Are The Robots Inc.](https://watr.mx/)
-- [Understand.io](https://www.understand.io/)
+### Prerequisites
 
-## Contributing
+- PHP 7.x with the `mysqli` extension
+- MySQL/MariaDB
+- A web server (Apache/Nginx) or PHP's built-in server
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Installation
 
-## Security Vulnerabilities
+```bash
+git clone <repo-url>
+cd OE
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Create a database and import the schema/seed data:
 
-## License
+```bash
+mysql -u <your-user> -p <your-database> < public/test1.sql
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Update `public/config.php` with your own database connection details (see
+Configuration below), then serve the `public/` directory, e.g.:
+
+```bash
+php -S localhost:8000 -t public
+```
+
+## Configuration
+
+`public/config.php` holds the database connection settings
+(`$dbUser`, `$dbPass`, `$dbHost`, `$dbDatabase`). These are now
+**placeholders** (`<DB_USER>`, `<DB_PASSWORD>`, `<DB_HOST>`,
+`<DB_DATABASE>`) — fill in your own local MySQL credentials before running
+the app.
+
+**Sample data note:** `public/test1.sql` is a database dump used for local
+setup/demo purposes. The organizational department and division names in
+its seed data have been anonymized (e.g. "Department A", "Division B") —
+the original dump referenced real-looking organizational names, which have
+been replaced with generic placeholders. Dummy test accounts in the dump
+are left as-is.
+
+## Project Context
+
+This is a portfolio project demonstrating a classic PHP + MySQLi web
+application with a question-bank/exam workflow and an RTL admin dashboard
+theme.
+
+## Author
+
+Sayed Abdul Azeem Zahed
